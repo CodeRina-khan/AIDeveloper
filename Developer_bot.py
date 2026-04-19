@@ -85,7 +85,7 @@ class DeveloperBot:
         github_token = os.getenv("GITHUB_TOKEN")
 
         if not github_token:
-            return "❌ Missing GITHUB_TOKEN"
+            return "Missing GITHUB_TOKEN"
 
         owner = repository_url.split('/')[-2]
         repo = repository_url.split('/')[-1].replace('.git', '')
@@ -248,12 +248,12 @@ Return ONLY JSON:
             )
 
             if pr_res.status_code == 201:
-                return f"✅ PR created: {pr_res.json()['html_url']}"
+                return f"PR created: {pr_res.json()['html_url']}"
             else:
-                return f"⚠️ PR failed: {pr_res.text}"
+                return f"PR failed: {pr_res.text}"
 
         except Exception as e:
-            return f"❌ Error: {str(e)}"
+            return f"Error: {str(e)}"
 
     def extract_text_from_uploaded_file(self, uploaded_file):
         if not uploaded_file:
